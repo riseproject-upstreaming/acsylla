@@ -18,7 +18,7 @@ tar -xzvf libuv-v$LIBUV_VERSION.tar.gz
 cd libuv-v$LIBUV_VERSION
 sh autogen.sh
 CFLAGS="-O3 -flto -fPIC" LDFLAGS="-flto" ./configure --with-pic
-make
+make -j$(nproc)
 make install
 cd ..
 

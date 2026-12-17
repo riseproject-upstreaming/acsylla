@@ -2,6 +2,7 @@ PYTHON ?= python3
 PIP ?= pip3
 CYTHON ?= cython
 current_dir = $(shell pwd)
+NPROC := $(shell nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 1)
 
 _default: compile
 
@@ -44,7 +45,7 @@ install-jemalloc:
 		cd $(JEMALLOC_DIR) && \
 		./configure --with-jemalloc-prefix=acsylla_je_ --with-private-namespace=acsylla_je_ --without-export \
 			--disable-cxx --disable-libdl --disable-initial-exec-tls --disable-zone-allocator $(JEMALLOC_LG_PAGE) && \
-		$(MAKE) build_lib_static EXTRA_CFLAGS=-g0)
+		$(MAKE) -j$(NPROC) build_lib_static EXTRA_CFLAGS=-g0)
 
 install-driver: install-jemalloc
 	git submodule update --init --recursive
@@ -64,7 +65,7 @@ install-driver: install-jemalloc
 	mkdir -p $(current_dir)/vendor/cpp-driver/build
 	cd $(current_dir)/vendor/cpp-driver/build && \
 		cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -D CASS_BUILD_STATIC=ON -D CMAKE_CXX_FLAGS="-fPIC -flto" -D CASS_BUILD_SHARED=OFF -D CASS_USE_STATIC_LIBS=ON -D CMAKE_C_FLAGS="-fPIC -flto" -D CMAKE_INTERPROCEDURAL_OPTIMIZATION=ON -D CMAKE_BUILD_TYPE=Release .. && \
-		make
+		$(MAKE) -j$(NPROC)
 
 install-dev: compile
 	$(PYTHON) -m pip install -e ".[dev]"
