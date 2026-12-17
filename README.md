@@ -1,5 +1,6 @@
 [![CI](https://github.com/acsylla/acsylla/actions/workflows/ci-linux-x86_64.yml/badge.svg?branch=master)](https://github.com/acsylla/acsylla/actions/workflows/ci-linux-x86_64.yml)
 [![CI](https://github.com/acsylla/acsylla/actions/workflows/ci-linux-aarch64.yml/badge.svg?branch=master)](https://github.com/acsylla/acsylla/actions/workflows/ci-linux-aarch64.yml)
+[![CI](https://github.com/acsylla/acsylla/actions/workflows/ci-linux-riscv64.yml/badge.svg?branch=master)](https://github.com/acsylla/acsylla/actions/workflows/ci-linux-riscv64.yml)
 [![CI](https://github.com/acsylla/acsylla/actions/workflows/ci-macos.yml/badge.svg?branch=master)](https://github.com/acsylla/acsylla/actions/workflows/ci-macos.yml)
 [![PyPI](https://img.shields.io/pypi/v/acsylla.svg)](https://pypi.org/project/acsylla/)
 [![Number of PyPI downloads](https://img.shields.io/pypi/dm/acsylla.svg)](https://pypi.org/project/acsylla/)
@@ -90,7 +91,7 @@ pip install acsylla
 ```
 
 ### Build your own package
-You can build your own package for any supported python version for ***x86_64*** and ***aarch64*** Linux.
+You can build your own package for any supported python version for ***x86_64***, ***aarch64***, and ***riscv64*** Linux.
 
 Example for build wheel for Python 3.15 ***x86_64*** from master branch
 ```bash
@@ -106,6 +107,13 @@ cd acsylla
 docker run --platform linux/arm64 -v `pwd`:/io -e PYTHON_VERSION=3.15  quay.io/pypa/manylinux_2_28_aarch64  /io/bin/build_manylinux_2_28_wheel.sh
 ```
 
+Example for build wheel for Python 3.15 ***riscv64*** from master branch
+```bash
+git clone https://github.com/acsylla/acsylla.git
+cd acsylla
+docker run --platform linux/riscv64 -v `pwd`:/io -e PYTHON_VERSION=3.15  quay.io/pypa/manylinux_2_39_riscv64  /io/bin/build_manylinux_2_39_wheel.sh
+```
+
 Example for build musllinux wheel for Python 3.15 ***x86_64*** from master branch
 ```bash
 git clone https://github.com/acsylla/acsylla.git
@@ -118,6 +126,13 @@ Example for build musllinux wheel for Python 3.15 ***aarch64*** from master bran
 git clone https://github.com/acsylla/acsylla.git
 cd acsylla
 docker run --platform linux/arm64 -v `pwd`:/io -e PYTHON_VERSION=3.15  quay.io/pypa/musllinux_1_2_aarch64  /io/bin/build_musllinux_1_2_wheel.sh
+```
+
+Example for build musllinux wheel for Python 3.15 ***riscv64*** from master branch
+```bash
+git clone https://github.com/acsylla/acsylla.git
+cd acsylla
+docker run --platform linux/riscv64 -v `pwd`:/io -e PYTHON_VERSION=3.15  quay.io/pypa/musllinux_1_2_riscv64  /io/bin/build_musllinux_1_2_wheel.sh
 ```
 
 ## Basic usage
